@@ -1,8 +1,10 @@
-# learning++ &nbsp;·&nbsp; HACK OH/IO
+# Learn++ &nbsp;·&nbsp; HackOHI/O
 
 > **Climb the material — don't just finish the assignment.**
 
-learning++ turns a student's coursework into an **interactive, gamified mastery
+> 🏆 **1st Place, Honda Track — HackOHI/O 2026** (The Ohio State University).
+
+Learn++ turns a student's coursework into an **interactive, gamified mastery
 climb**: the real homework questions are the spine, wrapped in short AI-tutored
 steps that teach each skill and check it, so you actually *learn* the material
 instead of copy-pasting an AI answer. It's built around a mountain-climbing
@@ -16,6 +18,31 @@ access for Students, Professors, Administration, and Verified Recruiters.
 **One unified Python app, standard-library only** (a hand-rolled HTTP router,
 SQLite, stdlib JWT — no `pip install` needed) serving a vanilla-JS single-page
 UI on one origin. It runs fully offline.
+
+---
+
+## My contributions
+
+Learn++ was a team project for HackOHI/O (teammates: Xander, Sparsha, Pranav).
+My work was the **lesson engine — the core of the product — and most of the app
+around it**:
+
+- **The mastery-climb lesson engine** (`backend/app/services/`): decompose an
+  assignment into stages, resolve teaching resources, run the gamified staged
+  flow (XP, MCQ + short-answer checks, progress/streak), the live **Coach** AI
+  tutor that reacts to what the student types, and the **compile + consent** gate
+  that assembles the student's *own* answers into a submission.
+- **The AI layer** — Gemini via `urllib` with structured-JSON decomposition,
+  warm free-text tutoring, model fallback, and deterministic offline mocks so the
+  app works with no API key.
+- **Study scheduling** — the anti-procrastination planner that schedules lessons
+  backward from each due date within an adjustable daily time budget.
+- **The unified backend/app** — stdlib HTTP router, SQLite data layer, JWT auth
+  and role-based access (Students / Professors / Admin / Recruiters), plus the
+  end-to-end smoke test.
+
+Teammate contributions were folded into this unified app — including Sparsha's
+**Portfolio** feature. Xander contributed to the frontend.
 
 ---
 
